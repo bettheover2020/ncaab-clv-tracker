@@ -2,14 +2,14 @@
 name: NCAAB DraftKings CLV Tracker
 
 on:
+    
   schedule:
-    # 11:25 AM–1:55 PM Central
-    - cron: "25,55 11-13 * * *"
-      timezone: "America/Chicago"
+    # Midday: 11:25 AM–1:55 PM CST
+    - cron: "25,55 17-19 * * *"
 
-    # 5:25 PM–9:55 PM Central
-    - cron: "25,55 17-21 * * *"
-      timezone: "America/Chicago"
+    # Evening: 5:25 PM–9:55 PM CST
+    - cron: "25,55 0-3,23 * * *"
+
 
   workflow_dispatch:
 

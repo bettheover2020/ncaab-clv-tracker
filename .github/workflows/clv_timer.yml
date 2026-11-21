@@ -1,0 +1,60 @@
+
+name: NCAAB DraftKings CLV Tracker
+
+on:
+  schedule:
+    # 11:25 AM–1:55 PM Central
+    - cron: "25,55 11-13 * * *"
+      timezone: "America/Chicago"
+
+    # 5:25 PM–9:55 PM Central
+    - cron: "25,55 17-21 * * *"
+      timezone: "America/Chicago"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ncaab-clv-tracker
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests pandas
+
+      - name: Capture DraftKings totals
+        run: python capture_clv.py
+
+      - name: Commit snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ ! -d snapshots ]; then
+            echo "No snapshots to commit."
+            exit 0
+          fi
+
+          git add snapshots/
+
+          if git diff --cached --quiet; then
+            echo "No new snapshots."
+          else
+            git commit -m "Update DraftKings pregame snapshots"
+            git push
+          fi

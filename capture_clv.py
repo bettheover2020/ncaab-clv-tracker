@@ -56,7 +56,7 @@ def get_team(competitors, side):
 def main():
     now = datetime.now(timezone.utc)
     local = now.astimezone(CENTRAL)
-    date_key = local.strftime("%Y%m%d")
+    date_key = "20261121"
     date_label = local.strftime("%Y-%m-%d")
 
     response = requests.get(

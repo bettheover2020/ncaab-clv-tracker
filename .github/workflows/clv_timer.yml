@@ -42,13 +42,7 @@ jobs:
         env:
           TZ: America/Chicago
         run: |
-          MINUTE=$(date +%M)
           HOUR=$(date +%H)
-
-          if [[ "$MINUTE" != "25" && "$MINUTE" != "55" ]]; then
-            echo "Outside capture minute; skipping."
-            exit 0
-          fi
 
           if (( (HOUR >= 11 && HOUR <= 13) || (HOUR >= 17 && HOUR <= 21) )); then
             python capture_clv.py

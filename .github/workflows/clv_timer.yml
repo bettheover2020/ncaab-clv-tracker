@@ -3,7 +3,7 @@ name: NCAAB DraftKings CLV Tracker
 on:
   schedule:
     # Continuous 30-min capture covering 10:25 AM–10:55 PM CST (15:25–04:55 UTC across CST/CDT)
-    - cron: "25,55 0-4,15-23 * * *"
+    - cron: "*/10 0-4,15-23 * * *"
 
   workflow_dispatch:
 
